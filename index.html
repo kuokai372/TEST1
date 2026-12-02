@@ -1,74 +1,200 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>你的名字 | 個人網站</title>
-  <style>
-    :root { --bg: #f8fafc; --text: #1e293b; --accent: #2563eb; --card: #ffffff; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { max-width: 900px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; }
-    nav a { margin-left: 20px; text-decoration: none; color: var(--text); font-weight: 500; }
-    nav a:hover { color: var(--accent); }
-    .hero { max-width: 900px; margin: 60px auto; padding: 0 20px; }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
-    .hero p { font-size: 1.15rem; color: #475569; max-width: 600px; margin-bottom: 28px; }
-    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    section { max-width: 900px; margin: 60px auto; padding: 0 20px; }
-    h2 { font-size: 1.6rem; margin-bottom: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .card h3 { margin-bottom: 8px; }
-    footer { text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.9rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一個互動網頁</title>
+    <style>
+        /* 定義 CSS 變數，方便切換淺色與深色模式 */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary-color: #3b82f6;
+            --primary-hover: #60a5fa;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 導覽列樣式 */
+        header {
+            background-color: var(--card-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        nav button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* 主視覺區塊 */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.85;
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* 卡片網格區塊 */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <strong>你的名字</strong>
-    <nav>
-      <a href="#about">關於我</a>
-      <a href="#projects">作品集</a>
-      <a href="#contact">聯絡方式</a>
-    </nav>
-  </header>
 
-  <div class="hero">
-    <h1>你好，我是你的名字 👋</h1>
-    <p>這裡放一句話介紹你的專業領域、核心價值，或是你正在做的事情。</p>
-    <a href="#contact" class="btn">與我聯繫</a>
-  </div>
+    <header>
+        <div class="logo">MyWeb 網頁空間</div>
+        <nav>
+            <button id="theme-toggle">切換深色模式</button>
+        </nav>
+    </header>
 
-  <section id="about">
-    <h2>關於我</h2>
-    <div class="card">
-      <p>在這裡簡短介紹你的經歷、技能專長與背景故事。讓訪客在 30 秒內認識你是誰、你能提供什麼幫助。</p>
-    </div>
-  </section>
+    <section class="hero">
+        <h1>歡迎來到你的全新網頁</h1>
+        <p>這是一個包含 HTML5 結構、CSS3 響應式排版以及 JavaScript 互動功能的基礎範本。你可以自由修改裡面的文字與樣式。</p>
+        <button class="cta-btn" onclick="showGreeting()">點我測試互動</button>
+    </section>
 
-  <section id="projects">
-    <h2>精選作品 / 專案</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>專案名稱一</h3>
-        <p>簡述這個專案解決了什麼問題、使用了什麼技術或達成了什麼成果。</p>
-      </div>
-      <div class="card">
-        <h3>專案名稱二</h3>
-        <p>簡述這個專案的亮點與你的角色分工。</p>
-      </div>
-    </div>
-  </section>
+    <main class="container">
+        <div class="card">
+            <h3>🎨 響應式設計 (RWD)</h3>
+            <p>無論你使用電腦、平板還是手機瀏覽，這個網頁的排版都會自動調整成最適合閱讀的比例。</p>
+        </div>
+        <div class="card">
+            <h3>🌓 深色模式支援</h3>
+            <p>點擊右上角的按鈕，即可即時切換網頁的「淺色」與「深色」主題，保護夜間瀏覽的眼睛。</p>
+        </div>
+        <div class="card">
+            <h3>⚡ 單一檔案即開即用</h3>
+            <p>不需要安裝任何額外的伺服器或套件，只要將程式碼存成 .html 檔，用瀏覽器打開就能運作。</p>
+        </div>
+    </main>
 
-  <section id="contact">
-    <h2>聯絡方式</h2>
-    <div class="card">
-      <p>歡迎透過 Email 或社群平台與我交流：</p>
-      <p style="margin-top: 10px;">📧 your.email@example.com ｜ 🔗 LinkedIn / GitHub / IG</p>
-    </div>
-  </section>
+    <footer>
+        <p>&copy; 2026 MyWeb 網頁設計練習. All rights reserved.</p>
+    </footer>
 
-  <footer>© 2026 你的名字. All rights reserved.</footer>
+    <script>
+        // 深色/淺色模式切換功能
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                themeToggleBtn.textContent = '切換深色模式';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeToggleBtn.textContent = '切換淺色模式';
+            }
+        });
+
+        // 按鈕互動功能
+        function showGreeting() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+            alert(`你好！現在時間是 ${timeString}，你的 JavaScript 已經成功運作囉！`);
+        }
+    </script>
 </body>
 </html>
 
