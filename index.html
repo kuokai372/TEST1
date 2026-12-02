@@ -1,200 +1,93 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的第一個互動網頁</title>
-    <style>
-        /* 定義 CSS 變數，方便切換淺色與深色模式 */
-        :root {
-            --bg-color: #f4f7f6;
-            --text-color: #333333;
-            --card-bg: #ffffff;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #121212;
-            --text-color: #e0e0e0;
-            --card-bg: #1e1e1e;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
-
-        /* 導覽列樣式 */
-        header {
-            background-color: var(--card-bg);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        nav button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        nav button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        /* 主視覺區塊 */
-        .hero {
-            text-align: center;
-            padding: 4rem 1rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.85;
-        }
-
-        .cta-btn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0.8rem 2rem;
-            font-size: 1.1rem;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-        }
-
-        .cta-btn:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
-        }
-
-        /* 卡片網格區塊 */
-        .container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-        }
-
-        .card h3 {
-            margin-bottom: 0.8rem;
-            color: var(--primary-color);
-        }
-
-        /* 頁尾 */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-            opacity: 0.7;
-            font-size: 0.9rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>ESP32 溫控與燈條控制</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101827;--card:#1b2638;--text:#edf3ff;--muted:#aab8cc;--blue:#4388f5;--line:#34445c;--green:#39c98a;--red:#ff6b72}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+    header{padding:1.2rem max(1rem,calc((100% - 1000px)/2));background:#182337;border-bottom:1px solid var(--line)}h1{font-size:1.35rem;margin:0}header p{margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
+    main{max-width:1000px;margin:1.5rem auto;padding:0 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.25rem}.card h2{font-size:1.1rem;margin:0 0 1rem}
+    .reading{font-size:3rem;font-weight:700;line-height:1.2}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.9rem 0}.row label{font-weight:600}.status{font-size:.9rem;color:var(--muted)}
+    button,select,input{font:inherit}button{border:0;border-radius:9px;padding:.65rem 1rem;background:var(--blue);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#34445c}.switch{min-width:100px}
+    input[type=range]{width:100%;accent-color:var(--blue)}input[type=color]{width:56px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:transparent}input[type=number]{width:90px;padding:.55rem;border:1px solid var(--line);border-radius:8px;background:#111b2a;color:var(--text)}
+    .meter{height:10px;border-radius:9px;background:#0e1725;overflow:hidden;margin:.6rem 0}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#35c98a,#f3c64e,#ff6972);transition:width .3s}
+    .badge{padding:.2rem .65rem;border-radius:99px;background:#253750;color:#c5d8f6;font-size:.85rem}.badge.ok{background:#153c32;color:#80ecc0}.badge.bad{background:#482a32;color:#ffabb0}.hint{font-size:.86rem;color:var(--muted);margin:.5rem 0 0}.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}#message{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#253750;padding:.65rem 1rem;border-radius:10px;display:none;max-width:90%;text-align:center}
+  </style>
 </head>
 <body>
-
-    <header>
-        <div class="logo">MyWeb 網頁空間</div>
-        <nav>
-            <button id="theme-toggle">切換深色模式</button>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h1>歡迎來到你的全新網頁</h1>
-        <p>這是一個包含 HTML5 結構、CSS3 響應式排版以及 JavaScript 互動功能的基礎範本。你可以自由修改裡面的文字與樣式。</p>
-        <button class="cta-btn" onclick="showGreeting()">點我測試互動</button>
+  <header><h1>🌡️ ESP32 溫控與燈條控制</h1><p>需由 ESP32 本機 Wi-Fi 網頁伺服器提供此頁面</p></header>
+  <main>
+    <section class="card">
+      <h2>溫度監測</h2>
+      <div class="reading"><span id="temperature">--.-</span><span style="font-size:1.4rem"> °C</span></div>
+      <div class="meter"><span id="temp-meter"></span></div>
+      <div class="row"><span class="muted">感測器</span><span id="sensor-state" class="badge">等待連線</span></div>
+      <div class="row"><label for="start-temp">風扇啟動溫度</label><span><input id="start-temp" type="number" min="0" max="80" value="28"> °C</span></div>
+      <div class="row"><label for="full-temp">全速溫度</label><span><input id="full-temp" type="number" min="1" max="90" value="45"> °C</span></div>
+      <button id="save-settings" class="secondary">儲存溫控設定</button>
+      <p class="hint">感測器異常時，自動模式會將風扇輸出設為全速。</p>
     </section>
-
-    <main class="container">
-        <div class="card">
-            <h3>🎨 響應式設計 (RWD)</h3>
-            <p>無論你使用電腦、平板還是手機瀏覽，這個網頁的排版都會自動調整成最適合閱讀的比例。</p>
-        </div>
-        <div class="card">
-            <h3>🌓 深色模式支援</h3>
-            <p>點擊右上角的按鈕，即可即時切換網頁的「淺色」與「深色」主題，保護夜間瀏覽的眼睛。</p>
-        </div>
-        <div class="card">
-            <h3>⚡ 單一檔案即開即用</h3>
-            <p>不需要安裝任何額外的伺服器或套件，只要將程式碼存成 .html 檔，用瀏覽器打開就能運作。</p>
-        </div>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 MyWeb 網頁設計練習. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // 深色/淺色模式切換功能
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const htmlElement = document.documentElement;
-
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme');
-            if (currentTheme === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                themeToggleBtn.textContent = '切換深色模式';
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                themeToggleBtn.textContent = '切換淺色模式';
-            }
-        });
-
-        // 按鈕互動功能
-        function showGreeting() {
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-            alert(`你好！現在時間是 ${timeString}，你的 JavaScript 已經成功運作囉！`);
-        }
-    </script>
+    <section class="card">
+      <h2>風扇控制</h2>
+      <div class="row"><span>模式</span><div class="actions"><button id="auto-mode">自動</button><button id="manual-mode" class="secondary">手動</button></div></div>
+      <div class="row"><span class="muted">控制輸出</span><strong><span id="fan-duty">--</span>%</strong></div>
+      <input id="fan-slider" type="range" min="0" max="100" value="0" aria-label="手動風扇輸出">
+      <p id="fan-note" class="hint">自動模式依溫度調節。手動模式可拖曳滑桿設定輸出。</p>
+      <p class="hint">注意：此數值是控制輸出，不代表實際 RPM；若要監測轉速，需使用有 FG/TACH 回饋的風扇並加接轉速訊號。</p>
+    </section>
+    <section class="card">
+      <h2>LED 燈條</h2>
+      <div class="row"><span>電源</span><button id="light-toggle" class="switch">讀取中</button></div>
+      <div class="row"><label for="light-color">顏色</label><input id="light-color" type="color" value="#3b82f6"></div>
+      <div class="row"><label for="brightness">亮度</label><strong><span id="brightness-value">60</span>%</strong></div>
+      <input id="brightness" type="range" min="0" max="100" value="60" aria-label="燈條亮度">
+      <p class="hint">更改顏色或亮度會立即套用。</p>
+    </section>
+    <section class="card">
+      <h2>連線狀態</h2>
+      <div class="row"><span>ESP32 API</span><span id="connection" class="badge">連線中…</span></div>
+      <p class="hint">若無法更新，請確認手機/電腦與 ESP32 連到同一個 Wi-Fi，並使用 ESP32 顯示的網址開啟頁面。</p>
+    </section>
+  </main>
+  <div id="message" role="status" aria-live="polite"></div>
+<script>
+  const $ = id => document.getElementById(id);
+  let state = {lightOn:false, color:'#3b82f6', brightness:60, fanMode:'auto', fanDuty:0};
+  let updateTimer;
+  async function api(path, body) {
+    const response = await fetch(path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+  function toast(text){const el=$('message');el.textContent=text;el.style.display='block';clearTimeout(updateTimer);updateTimer=setTimeout(()=>el.style.display='none',2600)}
+  function render(s){
+    state={...state,...s};
+    $('connection').textContent='已連線';$('connection').className='badge ok';
+    if(s.temperatureC===null || s.temperatureC===undefined){$('temperature').textContent='--.-';$('sensor-state').textContent='感測器異常';$('sensor-state').className='badge bad'}
+    else {$('temperature').textContent=Number(s.temperatureC).toFixed(1);$('sensor-state').textContent='正常';$('sensor-state').className='badge ok';$('temp-meter').style.width=Math.max(0,Math.min(100,(s.temperatureC/60)*100))+'%'}
+    $('fan-duty').textContent=s.fanDuty;$('fan-slider').value=s.fanDuty;
+    $('auto-mode').className=s.fanMode==='auto'?'':'secondary';$('manual-mode').className=s.fanMode==='manual'?'':'secondary';
+    $('fan-slider').disabled=s.fanMode!=='manual';
+    $('light-toggle').textContent=s.lightOn?'關閉燈條':'開啟燈條';$('light-toggle').className=s.lightOn?'switch':'switch secondary';
+    $('light-color').value=s.color;$('brightness').value=s.brightness;$('brightness-value').textContent=s.brightness;
+    if(s.fanStartTemp!==undefined)$('start-temp').value=s.fanStartTemp;
+    if(s.fanFullTemp!==undefined)$('full-temp').value=s.fanFullTemp;
+  }
+  async function refresh(){try{render(await api('/api/status'))}catch(e){$('connection').textContent='未連線';$('connection').className='badge bad'}}
+  async function control(data){try{render(await api('/api/control',data))}catch(e){toast('控制失敗，請確認 ESP32 連線')}}
+  $('light-toggle').addEventListener('click',()=>control({lightOn:!state.lightOn}));
+  $('light-color').addEventListener('input',e=>control({color:e.target.value}));
+  $('brightness').addEventListener('input',e=>{$('brightness-value').textContent=e.target.value});
+  $('brightness').addEventListener('change',e=>control({brightness:Number(e.target.value)}));
+  $('auto-mode').addEventListener('click',()=>control({fanMode:'auto'}));
+  $('manual-mode').addEventListener('click',()=>control({fanMode:'manual'}));
+  $('fan-slider').addEventListener('change',e=>control({fanDuty:Number(e.target.value)}));
+  $('save-settings').addEventListener('click',async()=>{const start=Number($('start-temp').value),full=Number($('full-temp').value);if(!Number.isFinite(start)||!Number.isFinite(full)||full<=start){toast('全速溫度必須高於啟動溫度');return}try{render(await api('/api/settings',{fanStartTemp:start,fanFullTemp:full}));toast('溫控設定已儲存')}catch(e){toast('儲存失敗，請檢查連線')}});
+  refresh();setInterval(refresh,2000);
+</script>
 </body>
 </html>
-
